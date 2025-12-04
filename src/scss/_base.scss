@@ -1,0 +1,33 @@
+@use './variables' as v;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: v.$bg;
+  color: v.$text;
+  margin: 0;
+}
+
+section h1,
+section h2,
+section h3 {
+  text-align: center;
+}
+
+section p {
+  text-align: center;
+
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: v.$primary;
+  text-decoration: none;
+}

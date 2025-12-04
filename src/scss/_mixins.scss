@@ -1,0 +1,51 @@
+@use './variables' as v;
+
+@mixin container($max: 1200px) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@mixin button($type: 'primary') {
+   display: inline-block;
+  padding: 12px 24px;
+  border-radius: v.$radius;
+  font-weight: 600px;
+  text-align: center;
+  text-decoration: none;
+  transition: all v.$fast ease;
+
+ 
+@if $type == 'primary' or $type == 'outline' or $type == 'secondary' {
+    background-color: v.$primary;
+    color: v.$text;
+    border: none;
+  } @else if $type == 'outline' {
+    background-color: transparent;
+    border: 2px solid v.$primary;
+    color: v.$primary;
+  }
+}
+
+@mixin hover-raise {
+  transition: transform v.$fast ease;
+  &:hover { transform: scale(1.03); }
+}
+
+@mixin hover {
+  @include hover-raise;
+}
+
+@mixin fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp v.$fast ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
